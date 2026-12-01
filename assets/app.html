@@ -114,6 +114,11 @@
         <!-- Center: AM/PM Indicator (Settings moved up to top status bar) -->
         <div class="clock-ampm" id="clock-ampm" style="margin: 0 auto;">PM</div>
       </div>
+      <!-- Live speed: fades in only while the car is moving (see updateSpeed) -->
+      <div class="speed-pill" id="speed-pill" aria-live="off">
+        <span class="speed-pill-val" id="disp-speed">0</span>
+        <span class="speed-pill-unit" id="disp-speed-unit">KM/H</span>
+      </div>
     </div>
 
     <!-- RIGHT CARD: Fuel Remaining (Row 1) & Outside Temp (Row 2) - Mirrored Symmetrical Layout -->

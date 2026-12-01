@@ -2672,6 +2672,17 @@
       state.telemetry.speed = s;
       const spdEl = document.getElementById('disp-speed');
       if (spdEl) spdEl.textContent = window.toLangDigits(s);
+      // The speed pill only shows while moving (>= 3 km/h hides the 0-2 km/h flicker of a parked car).
+      const pill = document.getElementById('speed-pill');
+      if (pill) {
+        pill.classList.toggle('active', s >= 3);
+        // Turn red above the speed-alert limit, but only if the driver switched that alert on.
+        const chk = document.getElementById('chk-speed-alert');
+        const limit = (typeof speedAlertLimit !== 'undefined') ? Number(speedAlertLimit) : 0;
+        pill.classList.toggle('over', !!(chk && chk.checked) && limit > 0 && s > limit);
+        const unit = document.getElementById('disp-speed-unit');
+        if (unit) unit.textContent = (state.lang === 'ar') ? '\u0643\u0645/\u0633' : 'KM/H';
+      }
     }
 
     // Telemetry Smooth 0.5s Simulation Loop (when running on browser / demo)

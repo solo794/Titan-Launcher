@@ -993,6 +993,43 @@
       text-shadow: 0 0 10px rgba(125, 211, 252, 0.4);
       line-height: 1;
     }
+    /* Live speed readout under the clock: hidden while parked, fades in when moving */
+    .speed-pill {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      margin-top: 2px;
+      padding: 1px 14px 3px;
+      border-radius: 16px;
+      background: rgba(125, 211, 252, 0.10);
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+    .speed-pill.active { opacity: 1; transform: translateY(0); }
+    .speed-pill-val {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Arabic', sans-serif;
+      font-size: 31px;
+      font-weight: 800;
+      line-height: 1;
+      color: #f8fafc;
+      min-width: 2.2ch;
+      text-align: center;
+      text-shadow: 0 0 14px rgba(186, 230, 253, 0.35);
+    }
+    .speed-pill-unit {
+      margin-left: 6px;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Arabic', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #bae6fd;
+    }
+    .speed-pill.over { background: rgba(251, 113, 133, 0.16); border-color: rgba(251, 113, 133, 0.5); }
+    .speed-pill.over .speed-pill-val { color: #fecdd3; }
+
     /* WebView Flexbox gap fallback for badges, media widget, and side dock */
     .canbus-status-badge > * + * { margin-left: 6px; }
     .tpms-floating-badge > * + * { margin-left: 7px; }
