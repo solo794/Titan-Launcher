@@ -62,13 +62,6 @@
           <line class="sb-dash" x1="2" y1="2" x2="22" y2="22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
         </svg>
       </div>
-      <!-- Apps button: opens the installed-applications drawer -->
-      <div class="sb-indicator-btn" id="sb-indicator-apps" title="Apps" onclick="openAppDrawer()">
-        <svg class="sb-icon sb-icon-apps" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/>
-          <rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/>
-        </svg>
-      </div>
       <!-- Settings Icon Indicator (Unified size & styling matching top status icons) -->
       <div class="sb-indicator-btn" id="sb-indicator-settings" title="Settings" onclick="openSettings()">
         <svg class="sb-icon sb-icon-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -360,6 +353,17 @@
   </div>
 
   <!-- QUICK APP SELECTION MODAL (Opened on Long-Press on any slot) -->
+  <!-- Apps button: sits beside the quick-app slots and opens the installed-apps drawer -->
+  <div class="hud interactive apps-dock-btn" id="apps-dock-btn" onclick="openAppDrawer()" title="Apps">
+    <div class="apps-dock-circle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/>
+        <rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/>
+      </svg>
+    </div>
+    <span class="quick-app-label"><span class="lbl-en">Apps</span><span class="lbl-ar">التطبيقات</span></span>
+  </div>
+
   <div class="modal-overlay interactive" id="quick-app-select-modal" onclick="closeQuickAppModal(event)">
     <div class="modal-box ltr-mode" onclick="event.stopPropagation()">
       <div class="modal-header">
