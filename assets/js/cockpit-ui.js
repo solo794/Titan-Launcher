@@ -751,7 +751,7 @@
       }
       const cardStat = document.getElementById('tpms-card-status-text');
       if (cardStat) {
-        cardStat.style.color = '#93c5fd';
+        cardStat.style.color = 'var(--accent-cyan)';
         cardStat.innerText = state.lang === 'ar'
           ? '\u2713 \u062A\u0645 \u0625\u0631\u0633\u0627\u0644 \u0623\u0645\u0631 \u0625\u0639\u0627\u062F\u0629 \u0636\u0628\u0637 \u0627\u0644\u0625\u0637\u0627\u0631\u0627\u062A'
           : '\u2713 TPMS Reset Completed (CAN Bus Sent)';
@@ -1531,7 +1531,7 @@
        the file, asks "Replace your current settings?", then reloads the screen.
        ======================================================== */
     var SETTINGS_BACKUP_KEYS = [
-      'shine_cockpit_settings', 'shine_cockpit_lang', 'shine_cockpit_num_format',
+      'shine_cockpit_settings', 'shine_cockpit_lang', 'shine_cockpit_num_format', 'shine_cockpit_theme',
       'shine_default_page', 'shine_quick_apps_slots_v3', 'shinewave_mascot_enabled',
       'shine_wave_active_source', 'shine_weather', 'shine_fuel_price'
     ];
@@ -2123,6 +2123,7 @@
         lang: state.lang,
         numFormat: state.numFormat || 'western',
         defaultPage: state.defaultPage || 'main',
+        theme: state.theme || 'petrol',
         carColor: state.carColor,
         roofOption: state.roofOption,
         lipOption: state.lipOption,
@@ -2251,6 +2252,7 @@
           } catch(e) {}
         }
         if (s.defaultPage) setDefaultPageOption(s.defaultPage);
+        if (s.theme && typeof window.setTheme === 'function') window.setTheme(s.theme);
         if (s.carColor) setCarColor(s.carColor === '#ffffff' ? '#e2e8f0' : s.carColor);
         if (s.roofOption) setRoofOption(s.roofOption);
         if (s.lipOption) setLipOption(s.lipOption);
@@ -2384,8 +2386,8 @@
           barAmb.style.background = 'linear-gradient(90deg, #fdba74, #fca5a5)';
           barAmb.style.boxShadow = '0 0 8px rgba(253, 186, 116, 0.55)';
         } else {
-          barAmb.style.background = 'linear-gradient(90deg, #93c5fd, #7dd3fc, #bae6fd)';
-          barAmb.style.boxShadow = '0 0 8px rgba(186, 230, 253, 0.55)';
+          barAmb.style.background = 'linear-gradient(90deg, var(--accent-cyan), var(--accent-2), var(--accent-3))';
+          barAmb.style.boxShadow = '0 0 8px rgba(var(--accent3-rgb), 0.55)';
         }
       }
     }

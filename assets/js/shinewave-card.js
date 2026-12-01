@@ -848,17 +848,17 @@
 
       ctx.beginPath();
       ctx.arc(cx, cy, w.r, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(147, 197, 253, ' + (alpha * 0.28).toFixed(3) + ')';
+      ctx.strokeStyle = 'rgba(' + window.themeColors.rgb + ', ' + (alpha * 0.28).toFixed(3) + ')';
       ctx.lineWidth = w.lineW * 2.8;
       ctx.shadowBlur = 0;
       ctx.stroke();
 
       ctx.beginPath();
       ctx.arc(cx, cy, w.r, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(186, 230, 253, ' + Math.min(0.95, alpha).toFixed(3) + ')';
+      ctx.strokeStyle = 'rgba(' + window.themeColors.rgb3 + ', ' + Math.min(0.95, alpha).toFixed(3) + ')';
       ctx.lineWidth = w.lineW;
       ctx.shadowBlur = 8 + w.strength * 10;
-      ctx.shadowColor = '#93c5fd';
+      ctx.shadowColor = window.themeColors.accent;
       ctx.stroke();
     }
     pulseWaves = remaining;
@@ -899,17 +899,17 @@
     ctx.lineTo(xp, mid);
 
     var g = ctx.createLinearGradient(x0, 0, Math.max(xp, x0 + 1), 0);
-    g.addColorStop(0, '#93c5fd');
-    g.addColorStop(1, '#a7f3d0');
+    g.addColorStop(0, window.themeColors.accent);
+    g.addColorStop(1, window.themeColors.waveEnd);
     ctx.strokeStyle = g;
     ctx.lineWidth = 4;
-    ctx.shadowColor = 'rgba(147, 197, 253, 0.72)';
+    ctx.shadowColor = 'rgba(' + window.themeColors.rgb + ', 0.72)';
     ctx.shadowBlur = 10;
     ctx.stroke();
 
     if (showProg) {
       ctx.shadowBlur = 12;
-      ctx.shadowColor = '#bae6fd';
+      ctx.shadowColor = window.themeColors.accent3;
       ctx.fillStyle = '#f8fafc';
       ctx.beginPath();
       ctx.arc(xp, mid, 6.8, 0, Math.PI * 2);

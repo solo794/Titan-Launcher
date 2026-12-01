@@ -70,7 +70,7 @@ body.sw-studio-open #swcard {
   cursor: pointer;
   padding: 4px 14px;
   border-radius: 14px;
-  background: rgba(147, 197, 253, 0.16);
+  background: rgba(var(--accent-rgb), 0.16);
   border: none !important;
   box-shadow: none !important;
   min-height: 34px;
@@ -78,13 +78,13 @@ body.sw-studio-open #swcard {
 }
 .swcard-chip:active {
   transform: scale(0.95);
-  background: rgba(147, 197, 253, 0.28);
+  background: rgba(var(--accent-rgb), 0.28);
 }
 .swcard-chip svg {
   width: 19px;
   height: 19px;
-  fill: #bae6fd;
-  filter: drop-shadow(0 0 5px rgba(186, 230, 253, 0.45));
+  fill: var(--accent-3);
+  filter: drop-shadow(0 0 5px rgba(var(--accent3-rgb), 0.45));
 }
 .swcard-chip .caret {
   width: 16px;
@@ -100,9 +100,9 @@ body.sw-studio-open #swcard {
   font-size: 18px !important;
   font-weight: 800 !important;
   letter-spacing: 1px;
-  color: #bae6fd;
+  color: var(--accent-3);
   text-transform: uppercase;
-  text-shadow: 0 0 10px rgba(186, 230, 253, 0.35);
+  text-shadow: 0 0 10px rgba(var(--accent3-rgb), 0.35);
 }
 
 .swcard-top-title-wrap {
@@ -135,7 +135,7 @@ body.sw-studio-open #swcard {
   overflow: hidden;
   text-overflow: ellipsis;
   width: 100%;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, .9), 0 0 10px rgba(186, 230, 253, 0.22);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .9), 0 0 10px rgba(var(--accent3-rgb), 0.22);
   line-height: 1.25;
 }
 .swcard-artist,
@@ -187,9 +187,9 @@ body.sw-studio-open #swcard {
   box-shadow: 0 0 14px rgba(167, 243, 208, 0.35);
 }
 .swcard-mode-btn.repeat-one {
-  background: rgba(147, 197, 253, 0.24);
-  color: #bae6fd;
-  box-shadow: 0 0 14px rgba(147, 197, 253, 0.38);
+  background: rgba(var(--accent-rgb), 0.24);
+  color: var(--accent-3);
+  box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.38);
 }
 .swcard-repeat-badge {
   font-size: 12px;
@@ -251,7 +251,7 @@ body.sw-studio-open #swcard {
   overflow: hidden;
   background: radial-gradient(circle, #0e2230 25%, #122b3d 55%, #07141e 90%);
   border: none !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, .75), 0 0 16px rgba(147, 197, 253, 0.32), inset 0 0 12px rgba(186, 230, 253, 0.20);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .75), 0 0 16px rgba(var(--accent-rgb), 0.32), inset 0 0 12px rgba(var(--accent3-rgb), 0.20);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -265,11 +265,11 @@ body.sw-studio-open #swcard {
   height: 32px;
   border-radius: 50%;
   z-index: 2;
-  background: linear-gradient(135deg, #bae6fd, #93c5fd);
+  background: linear-gradient(135deg, var(--accent-3), var(--accent-cyan));
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 10px rgba(186, 230, 253, 0.55);
+  box-shadow: 0 0 10px rgba(var(--accent3-rgb), 0.55);
 }
 .swcard-disc-center svg {
   width: 18px;
@@ -312,7 +312,7 @@ body.sw-studio-open #swcard {
   outline: none !important;
   border: none !important;
   padding: 0;
-  background: rgba(147, 197, 253, 0.14);
+  background: rgba(var(--accent-rgb), 0.14);
   color: #f1f5f9;
   display: flex;
   align-items: center;
@@ -328,15 +328,15 @@ body.sw-studio-open #swcard {
 }
 .swcard-btn:active {
   transform: scale(.91);
-  background: rgba(186, 230, 253, 0.28);
-  box-shadow: 0 0 16px rgba(186, 230, 253, 0.42);
+  background: rgba(var(--accent3-rgb), 0.28);
+  box-shadow: 0 0 16px rgba(var(--accent3-rgb), 0.42);
 }
 .swcard-btn.main {
   width: 66px;
   height: 66px;
-  color: #06212c;
+  color: var(--surf-m);
   border: none !important;
-  background: linear-gradient(135deg, #bae6fd 0%, #a7f3d0 100%);
+  background: linear-gradient(135deg, var(--accent-3) 0%, #a7f3d0 100%);
   box-shadow: 0 0 22px rgba(167, 243, 208, 0.42), 0 6px 18px rgba(0, 0, 0, .45);
 }
 .swcard-btn.main svg {
@@ -394,7 +394,7 @@ body.sw-studio-open #swcard {
   background: linear-gradient(160deg, rgba(10, 28, 36, 0.94) 0%, rgba(5, 14, 20, 0.96) 100%) !important;
   border: none !important;
   border-radius: 26px;
-  box-shadow: 0 22px 58px rgba(0, 0, 0, 0.78), 0 0 28px rgba(147, 197, 253, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+  box-shadow: 0 22px 58px rgba(0, 0, 0, 0.78), 0 0 28px rgba(var(--accent-rgb), 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
   overflow: hidden;
   opacity: 0;
   pointer-events: none;
@@ -428,17 +428,17 @@ body.sw-studio-open #swcard {
   -webkit-tap-highlight-color: transparent;
 }
 .swcard-src:hover {
-  color: #bae6fd;
-  background: rgba(147, 197, 253, 0.12);
+  color: var(--accent-3);
+  background: rgba(var(--accent-rgb), 0.12);
 }
 .swcard-src:active {
   transform: scale(0.94);
 }
 .swcard-src.active {
-  color: #bae6fd !important;
-  background: rgba(147, 197, 253, 0.22) !important;
-  text-shadow: 0 0 10px rgba(147, 197, 253, 0.55) !important;
-  box-shadow: 0 0 14px rgba(147, 197, 253, 0.28) !important;
+  color: var(--accent-3) !important;
+  background: rgba(var(--accent-rgb), 0.22) !important;
+  text-shadow: 0 0 10px rgba(var(--accent-rgb), 0.55) !important;
+  box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.28) !important;
 }
 
 /* Mini-Player Quick Source Picker Popup (Matches Titan Launcher Reflective Glass Modal DNA) */
@@ -451,7 +451,7 @@ body.sw-studio-open #swcard {
   display: none;
   align-items: center;
   justify-content: center;
-  background: rgba(2, 10, 14, 0.45);
+  background: rgba(var(--surf-d-rgb), 0.45);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   font-family: 'Plus Jakarta Sans', 'Noto Sans Arabic', sans-serif;
@@ -473,12 +473,12 @@ body.sw-studio-open #swcard {
   background:
     linear-gradient(122deg,
       rgba(255, 255, 255, 0.20) 0%,
-      rgba(224, 242, 254, 0.08) 9%,
+      rgba(var(--accent4-rgb), 0.08) 9%,
       rgba(255, 255, 255, 0.00) 17%,
       rgba(255, 255, 255, 0.00) 39%,
-      rgba(186, 230, 253, 0.14) 45%,
+      rgba(var(--accent3-rgb), 0.14) 45%,
       rgba(255, 255, 255, 0.25) 47.2%,
-      rgba(125, 211, 252, 0.10) 49.6%,
+      rgba(var(--accent2-rgb), 0.10) 49.6%,
       rgba(255, 255, 255, 0.00) 55%,
       rgba(255, 255, 255, 0.00) 75%,
       rgba(255, 255, 255, 0.14) 78%,
@@ -486,7 +486,7 @@ body.sw-studio-open #swcard {
     linear-gradient(160deg, rgba(7, 23, 29, 0.94) 0%, rgba(3, 12, 16, 0.96) 100%);
   backdrop-filter: blur(14px) saturate(175%);
   -webkit-backdrop-filter: blur(14px) saturate(175%);
-  border: 1px solid rgba(186, 230, 253, 0.28);
+  border: 1px solid rgba(var(--accent3-rgb), 0.28);
   border-radius: 26px;
   padding: 20px 24px;
   display: flex;
@@ -494,9 +494,9 @@ body.sw-studio-open #swcard {
   gap: 12px;
   box-shadow:
     0 26px 68px rgba(0, 0, 0, 0.88),
-    0 0 28px rgba(147, 197, 253, 0.15),
+    0 0 28px rgba(var(--accent-rgb), 0.15),
     inset 0 1.5px 0 rgba(255, 255, 255, 0.44),
-    inset 1.5px 0 0 rgba(186, 230, 253, 0.22);
+    inset 1.5px 0 0 rgba(var(--accent3-rgb), 0.22);
   overflow: hidden;
   animation: swqpPop 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -513,7 +513,7 @@ body.sw-studio-open #swcard {
   justify-content: space-between;
   gap: 10px;
   padding-bottom: 12px;
-  border-bottom: 1px solid rgba(147, 197, 253, 0.20);
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.20);
   flex-shrink: 0;
 }
 .swqp-title-wrap {
@@ -527,8 +527,8 @@ body.sw-studio-open #swcard {
   width: 36px;
   height: 36px;
   border-radius: 12px;
-  background: rgba(147, 197, 253, 0.18);
-  color: #bae6fd;
+  background: rgba(var(--accent-rgb), 0.18);
+  color: var(--accent-3);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -608,9 +608,9 @@ body.sw-studio-open #swcard {
   transition: transform 0.13s, background 0.18s;
 }
 .swqp-pill.active {
-  background: rgba(147, 197, 253, 0.24);
-  color: #bae6fd;
-  box-shadow: 0 0 14px rgba(147, 197, 253, 0.25);
+  background: rgba(var(--accent-rgb), 0.24);
+  color: var(--accent-3);
+  box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.25);
 }
 .swqp-pill.mint { background: rgba(167, 243, 208, 0.20); color: #a7f3d0; }
 .swqp-pill.peach { background: rgba(253, 230, 138, 0.20); color: #fde68a; }
@@ -625,7 +625,7 @@ body.sw-studio-open #swcard {
   flex: 1;
   height: 46px;
   border-radius: 23px;
-  border: 1px solid rgba(186, 230, 253, 0.20);
+  border: 1px solid rgba(var(--accent3-rgb), 0.20);
   background: rgba(255, 255, 255, 0.06);
   color: #f8fafc;
   padding: 0 16px;
@@ -647,7 +647,7 @@ body.sw-studio-open #swcard {
 }
 .swqp-list::-webkit-scrollbar { width: 5px; }
 .swqp-list::-webkit-scrollbar-thumb {
-  background: rgba(186, 230, 253, 0.24);
+  background: rgba(var(--accent3-rgb), 0.24);
   border-radius: 4px;
 }
 
@@ -665,18 +665,18 @@ body.sw-studio-open #swcard {
 }
 .swqp-row:active {
   transform: scale(0.985);
-  background: rgba(186, 230, 253, 0.16);
+  background: rgba(var(--accent3-rgb), 0.16);
 }
 .swqp-row.active {
-  background: linear-gradient(135deg, rgba(167, 243, 208, 0.18), rgba(147, 197, 253, 0.16));
+  background: linear-gradient(135deg, rgba(167, 243, 208, 0.18), rgba(var(--accent-rgb), 0.16));
   border-color: rgba(167, 243, 208, 0.30);
 }
 .swqp-row-ico {
   width: 42px;
   height: 42px;
   border-radius: 13px;
-  background: rgba(186, 230, 253, 0.15);
-  color: #bae6fd;
+  background: rgba(var(--accent3-rgb), 0.15);
+  color: var(--accent-3);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -719,8 +719,8 @@ body.sw-studio-open #swcard {
 .swqp-row-badge {
   padding: 5px 11px;
   border-radius: 12px;
-  background: rgba(186, 230, 253, 0.15);
-  color: #bae6fd;
+  background: rgba(var(--accent3-rgb), 0.15);
+  color: var(--accent-3);
   font-size: 13.5px;
   font-weight: 700;
   flex-shrink: 0;

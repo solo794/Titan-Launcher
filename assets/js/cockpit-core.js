@@ -230,6 +230,42 @@ window.toLangDigits = function(val) {
   return str.replace(/[0-9]/g, function(d) { return AR_DIGITS[Number(d)]; });
 };
 
+/* ----------------------------------------------------------------------------
+   THEMES  (colours live in cockpit-theme.css, see the THEMES block there)
+   setTheme() switches <html data-theme>, remembers the choice, and refreshes
+   window.themeColors so canvas drawings (Shine Wave waves) follow the theme.
+   ---------------------------------------------------------------------------- */
+window.THEMES = ['petrol', 'midnight', 'ember', 'graphite', 'violet'];
+window.themeColors = { accent: '#93c5fd', accent3: '#bae6fd', rgb: '147, 197, 253', rgb3: '186, 230, 253', waveEnd: '#a7f3d0' };
+
+window.setTheme = function(name) {
+  if (window.THEMES.indexOf(name) < 0) name = 'petrol';
+  if (typeof state !== 'undefined') state.theme = name;
+  var root = document.documentElement;
+  if (name === 'petrol') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', name);
+  try { localStorage.setItem('shine_cockpit_theme', name); } catch (e) {}
+  try {
+    var cs = getComputedStyle(root);
+    var g = function(v, d) { var x = cs.getPropertyValue(v).trim(); return x || d; };
+    window.themeColors = {
+      accent: g('--accent-cyan', '#93c5fd'), accent3: g('--accent-3', '#bae6fd'),
+      rgb: g('--accent-rgb', '147, 197, 253'), rgb3: g('--accent3-rgb', '186, 230, 253'),
+      waveEnd: name === 'petrol' ? '#a7f3d0' : g('--accent-3', '#bae6fd')
+    };
+  } catch (e) {}
+  var opts = document.querySelectorAll('.theme-opt');
+  for (var i = 0; i < opts.length; i++) {
+    opts[i].classList.toggle('active', opts[i].getAttribute('data-theme-key') === name);
+  }
+};
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem('shine_cockpit_theme'); } catch (e) {}
+  if (saved) window.setTheme(saved);
+  // the picker buttons exist only after the page is parsed: mark the active one again then
+  document.addEventListener('DOMContentLoaded', function () { window.setTheme(saved || 'petrol'); });
+})();
+
 window.setNumberFormat = function(fmt) {
   if (fmt !== 'eastern' && fmt !== 'western') fmt = 'western';
   if (typeof state !== 'undefined') state.numFormat = fmt;
@@ -307,6 +343,12 @@ const I18N = {
     'lang-en': 'الإنجليزية',
         'lang-ar': 'العربية',
     'lang-ru': 'الروسية',
+    'm-sec-theme': 'الثيم',
+    'theme-name-petrol': 'بترولي',
+    'theme-name-midnight': 'أزرق ليلي',
+    'theme-name-ember': 'جمري',
+    'theme-name-graphite': 'جرافيت',
+    'theme-name-violet': 'بنفسجي',
     'm-sec-num-format': 'شكل الأرقام',
     'num-fmt-western': '1, 2, 3',
     'num-fmt-eastern': '١، ٢، ٣',
@@ -542,6 +584,12 @@ const I18N = {
     'lbl-inst-fuel': 'INSTANT',
     'lbl-range': 'RANGE',
     'lang-ru': 'Russian',
+    'm-sec-theme': 'Theme',
+    'theme-name-petrol': 'Petrol',
+    'theme-name-midnight': 'Midnight',
+    'theme-name-ember': 'Ember',
+    'theme-name-graphite': 'Graphite',
+    'theme-name-violet': 'Violet',
     'm-sec-num-format': 'Number Format',
     'num-fmt-western': '1, 2, 3',
     'num-fmt-eastern': '١، ٢، ٣',
@@ -557,6 +605,12 @@ const I18N = {
     'lang-en': 'Английский',
     'lang-ar': 'Арабский',
     'lang-ru': 'Русский',
+    'm-sec-theme': 'Тема',
+    'theme-name-petrol': 'Петроль',
+    'theme-name-midnight': 'Полночь',
+    'theme-name-ember': 'Янтарь',
+    'theme-name-graphite': 'Графит',
+    'theme-name-violet': 'Фиолет',
     'm-sec-num-format': 'Формат чисел',
     'num-fmt-western': '1, 2, 3',
     'num-fmt-eastern': '١، ٢، ٣',
