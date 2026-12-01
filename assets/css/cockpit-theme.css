@@ -3381,3 +3381,4 @@ html, body, button, input, select, textarea, .hud, .modal-box { font-family: 'Pl
 .telemetry-card-right .tele-col-mid{justify-content:flex-start}
 .telemetry-card-right .tele-col-mid{padding-left:12px}
 .telemetry-card-right .tele-grid-row{grid-template-columns:1fr 108px 46px}
+.sb-indicator-btn#sb-indicator-apps .sb-icon-apps{width:27px;height:27px;color:var(--accent-cyan);filter:drop-shadow(0 0 6px rgba(var(--accent-rgb),.45))}
