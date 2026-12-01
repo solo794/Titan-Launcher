@@ -3364,3 +3364,20 @@ html, body, button, input, select, textarea, .hud, .modal-box { font-family: 'Pl
       border-radius: 22px;
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8), 0 0 24px rgba(251, 146, 60, 0.45);
     }
+
+/* ===== UI polish: icons, dock, quick slots, header units ===== */
+.sb-indicator-btn#sb-indicator-settings .sb-icon-settings{width:27px;height:27px;object-fit:initial;color:var(--accent-cyan);filter:drop-shadow(0 0 6px rgba(var(--accent-rgb),.45))}
+.under-car-btn .dock-ico{width:46px!important;height:46px!important}
+.under-car-btn{background:linear-gradient(160deg,rgba(var(--surf-m-rgb,20,50,58),.55),rgba(var(--surf-d-rgb,10,28,32),.65))!important;border-color:rgba(var(--accent-rgb),.28)!important;color:var(--accent-3)!important}
+.under-car-btn.pulse-active,.under-car-btn.active{border-color:var(--accent-cyan)!important;color:var(--accent-cyan)!important}
+.under-car-btn:focus-visible{outline:2px solid var(--accent-cyan);outline-offset:3px}
+.quick-app-plus-wrap{background:rgba(var(--accent-rgb),.07)!important;border:2px dashed rgba(var(--accent-rgb),.5)!important;box-shadow:none!important}
+.quick-app-plus-wrap svg{stroke:var(--accent-cyan)!important;stroke-width:2.2!important;filter:none!important;opacity:.85}
+.quick-app-tile:active .quick-app-plus-wrap{background:rgba(var(--accent-rgb),.22)!important;border-color:var(--accent-cyan)!important}
+.telemetry-card-left .tele-grid-row{grid-template-columns:46px 96px 1fr}
+.telemetry-card-left .tele-col-mid{justify-content:flex-end}
+.telemetry-card-left .tele-col-right{padding-left:8px}
+.telemetry-card-right .tele-grid-row{grid-template-columns:1fr 96px 46px}
+.telemetry-card-right .tele-col-mid{justify-content:flex-start}
+.telemetry-card-right .tele-col-mid{padding-left:12px}
+.telemetry-card-right .tele-grid-row{grid-template-columns:1fr 108px 46px}
