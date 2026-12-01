@@ -48,6 +48,14 @@ public final class AppRepository {
                 tryStartPackage(context, "com.qinggan.app.avm");
                 return true;
             }
+            if ("com.google.android.projection.gearhead".equalsIgnoreCase(keyOrPkg)
+                    || "androidauto".equalsIgnoreCase(keyOrPkg) || "android_auto".equalsIgnoreCase(keyOrPkg)) {
+                // Android Auto runs through the head unit's own Carlink/Zlink projection app.
+                if (tryStartAny(context, new String[] {
+                        "com.zjinnova.zlink", "com.zjinnova.zlink.cn", "com.zjinnova.carlink",
+                        "com.google.android.projection.gearhead" })) return true;
+                if (tryStartPackageByKeyword(context, new String[] { "zlink", "carlink" })) return true;
+            }
             if ("wifi".equalsIgnoreCase(keyOrPkg)) {
                 return openWifiSettings(context);
             }
